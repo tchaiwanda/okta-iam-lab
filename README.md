@@ -1,8 +1,18 @@
 # Okta IAM Lab
+## Project Objective
+
+Build a hands-on Okta IAM lab that demonstrates:
+
+- Identity lifecycle management
+- Role-based access control (RBAC)
+- OpenID Connect (OIDC) integration
+- Multi-factor authentication (MFA)
+- Group-based application assignment
+- Enterprise identity governance concepts
 
 ## Overview
 
-Hands-on Identity and Access Management lab built using the Okta Integrator Free Plan to demonstrate enterprise IAM administration, access control, authentication, and identity lifecycle management.
+Hands on Identity and Access Management lab built using the Okta Integrator Free Plan to demonstrate enterprise IAM administration, access control, authentication, and identity lifecycle management.
 
 ## Environment
 
@@ -16,8 +26,8 @@ Hands-on Identity and Access Management lab built using the Okta Integrator Free
 
 ### User Lifecycle Management
 
-- Created employee, manager, contractor, and administrator accounts
-- Demonstrated onboarding, role changes, and offboarding workflows
+- Simulated joiner, mover, and leaver (JML) processes for employee identity management
+- Demonstrated automated access changes through group membership and application assignments
 
 ### Role-Based Access Control (RBAC)
 
@@ -35,10 +45,19 @@ Created OIDC application:
 - Acme HR Portal
 
 Configured:
-- Client ID
-- Client Secret
-- Redirect URIs
-- Group Assignments
+- Authorization Code Flow
+- Client Secret Authentication
+- Redirect URI Configuration
+- Group-Based Application Assignment
+
+### Authentication Flow
+
+1. User accesses Acme HR Portal
+2. User is redirected to Okta for authentication
+3. User authenticates using password and MFA
+4. Okta validates identity and group membership
+5. OIDC token is issued
+6. User receives access based on assigned role
 
 ### Security Controls
 
@@ -48,14 +67,38 @@ Configured:
 
 ## Architecture
 
-(insert diagram here)
+```text
+Users
+   |
+   v
+Okta Identity Provider
+   |
+   +--> MFA Policy
+   |
+   +--> Groups
+          |
+          +--> Employees
+          +--> Managers
+          +--> IAM_Admins
+          +--> Contractors
+   |
+   v
+Acme HR Portal (OIDC Application)
+```
 
 ## Screenshots
 
-- User Management ![]
-- Group Management
-- Application Assignment
-- MFA Configuration
+### User Management
+![Users](screenshots/users.png)
+
+### Group Management
+![Groups](screenshots/groups.png)
+
+### Application Assignment
+![Assignments](screenshots/app-assignments.png)
+
+### MFA Configuration
+![MFA](screenshots/mfa-rule.png)
 
 ## IAM Concepts Demonstrated
 
